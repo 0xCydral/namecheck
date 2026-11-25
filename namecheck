@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""namecheck: every fact needed to judge a brand name, with no language model.
+
+Gathers, per name: US trademarks (USPTO), domains (.com prefixes, .app/.dev/.ai by RDAP,
+.io/.co by WHOIS), what sits on each registered domain, GitHub/npm/PyPI/crates handles,
+app-store titles, a web search, and ready-made manual links. A rule then scores each name
+TAKEN, RISKY or CLEAR, with the evidence behind every verdict.
+
+  namecheck NAME [NAME...]
+  namecheck --file names.txt          # whitespace- or newline-separated; `-` reads stdin
+  namecheck --selftest                # every live control, one line each
+
+Options: --json PATH, --md PATH, --jobs N (default 16), --no-cache, --no-search, --selftest.
+
+"Clear" means "nothing found by these checks". TMview, WIPO and national registers are not
+scraped, and a search engine can miss a company: read a CLEAR as a cheaper next step, not a
+clearance. Standard library only.
+"""
+import sys
+from pathlib import Path
+
+# Source-tree entry point. Installed distributions call nclib.cli:main directly.
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+from nclib.cli import main  # noqa: E402 - needs HERE on sys.path first
+
+if __name__ == "__main__":
+    sys.exit(main())

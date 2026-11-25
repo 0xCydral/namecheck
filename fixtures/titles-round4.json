@@ -1,0 +1,62 @@
+[
+ {
+  "domain": "synapso.com",
+  "http": 200,
+  "title": "Domain name for sale",
+  "snippet": "<html><head><title>Domain name for sale</title></head><body>buy it</body></html>"
+ },
+ {
+  "domain": "gestix.com",
+  "http": 200,
+  "title": "Operational ERP for Sales, Stock and Production | Gestix",
+  "snippet": "<html><head><title>Operational ERP for Sales</title></head></html>"
+ },
+ {
+  "domain": "unifyr.com",
+  "http": 200,
+  "title": "Partner Ecosystem Management Platform with AI - Unifyr",
+  "snippet": "<html><head><title>Partner Ecosystem Management Platform</title></head></html>"
+ },
+ {
+  "domain": "brixo.com",
+  "http": 200,
+  "title": "Brixo - AI Spend Visibility & ROI",
+  "snippet": "<html><head><title>Brixo - AI Spend Visibility</title></head></html>"
+ },
+ {
+  "domain": "stackline.com",
+  "http": 200,
+  "title": "Stackline - Retail Growth Platform",
+  "snippet": "<html><head><title>Stackline - Retail Growth Platform</title></head></html>"
+ },
+ {
+  "domain": "trellis.com",
+  "http": 406,
+  "title": "Not Acceptable!",
+  "snippet": "<html><head><title>Not Acceptable!</title></head></html>"
+ },
+ {
+  "domain": "cimaflow.com",
+  "http": 406,
+  "title": "Not Acceptable!",
+  "snippet": "<html><head><title>Not Acceptable!</title></head></html>"
+ },
+ {
+  "domain": "uniflow.com",
+  "http": 200,
+  "title": "Fundamental Research and Scientific Projects - Uniflow",
+  "snippet": "<html><head><title>Fundamental Research and Scientific Projects</title></head></html>"
+ },
+ {
+  "domain": "orbisops.com",
+  "http": 200,
+  "title": "Orbis Operations | Governed Data Fabric for National Security",
+  "snippet": "<html><head><title>Orbis Operations</title></head></html>"
+ },
+ {
+  "domain": "aetherops.com",
+  "http": 200,
+  "title": "aetherops.com",
+  "snippet": "<html><head><title>aetherops.com</title></head></html>"
+ }
+]

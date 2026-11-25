@@ -1,0 +1,155 @@
+{
+ "Kovo": {
+  "query": "WD:KOVO~1 AND LD:true AND IC:(009 OR 035 OR 036 OR 042)",
+  "http": 200,
+  "fetched": 4,
+  "exact": [
+   {
+    "id": "98184077",
+    "wordmark": "KOVO",
+    "owner": [
+     "Kovo Inc. (CORPORATION; DELAWARE, USA)"
+    ],
+    "classes": [
+     "035",
+     "042",
+     "036"
+    ],
+    "dist": 0
+   },
+   {
+    "id": "98184078",
+    "wordmark": "KOVO",
+    "owner": [
+     "Kovo Inc. (CORPORATION; DELAWARE, USA)"
+    ],
+    "classes": [
+     "042",
+     "009"
+    ],
+    "dist": 0
+   }
+  ],
+  "one_letter": [
+   {
+    "id": "97584908",
+    "wordmark": "NOVO",
+    "owner": [
+     "NOVO ADVISORS LLC (LIMITED LIABILITY COMPANY; ILLINOIS, USA)"
+    ],
+    "classes": [
+     "036",
+     "035"
+    ],
+    "dist": 1
+   },
+   {
+    "id": "97584909",
+    "wordmark": "KOVE",
+    "owner": [
+     "Kove Labs L.L.C. (LIMITED LIABILITY COMPANY; CALIFORNIA, USA)"
+    ],
+    "classes": [
+     "009",
+     "042"
+    ],
+    "dist": 1
+   }
+  ]
+ },
+ "Veltrix": {
+  "query": "WD:VELTRIX~1 AND LD:true AND IC:(009 OR 035 OR 036 OR 042)",
+  "http": 200,
+  "fetched": 3,
+  "exact": [
+   {
+    "id": "99365047",
+    "wordmark": "VELTRIX",
+    "owner": [
+     "Netsky AI, Inc. (CORPORATION; Delaware, USA)"
+    ],
+    "classes": [
+     "042"
+    ],
+    "dist": 0
+   }
+  ],
+  "one_letter": [
+   {
+    "id": "99184113",
+    "wordmark": "VELTRIA",
+    "owner": [
+     "Inteligo Group Corp. (CORPORATION; Panama)"
+    ],
+    "classes": [
+     "036"
+    ],
+    "dist": 1
+   },
+   {
+    "id": "99184482",
+    "wordmark": "VERTRIX",
+    "owner": [
+     "Vertrix Holdings (CORPORATION; TEXAS, USA)"
+    ],
+    "classes": [
+     "035",
+     "042",
+     "009"
+    ],
+    "dist": 1
+   }
+  ]
+ },
+ "Gestix": {
+  "query": "WD:GESTIX~1 AND LD:true AND IC:(009 OR 035 OR 036 OR 042)",
+  "http": 200,
+  "fetched": 2,
+  "exact": [],
+  "one_letter": [
+   {
+    "id": "97081676",
+    "wordmark": "GETIX",
+    "owner": [
+     "GetixHealth Holding Corporation (CORPORATION; DELAWARE, USA)"
+    ],
+    "classes": [
+     "036",
+     "042",
+     "035"
+    ],
+    "dist": 1
+   },
+   {
+    "id": "77522156",
+    "wordmark": "GESTIC",
+    "owner": [
+     "Ident Technology AG (CORPORATION; GERMANY)"
+    ],
+    "classes": [
+     "009"
+    ],
+    "dist": 1
+   }
+  ]
+ },
+ "Modulyx": {
+  "query": "WD:MODULYX~1 AND LD:true AND IC:(009 OR 035 OR 036 OR 042)",
+  "http": 200,
+  "fetched": 1,
+  "exact": [],
+  "one_letter": [
+   {
+    "id": "90777600",
+    "wordmark": "MODULUX",
+    "owner": [
+     "IST METZ GmbH (gesellschaft mit beschr\u00e4nkter haftung (gmbh); GERMANY)"
+    ],
+    "classes": [
+     "009"
+    ],
+    "dist": 1
+   }
+  ]
+ }
+}

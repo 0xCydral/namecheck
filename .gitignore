@@ -1,0 +1,22 @@
+# Python build and test output
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local reports and cache
+*.log
+names.json
+names.md
+
+# Operating-system files
+.DS_Store

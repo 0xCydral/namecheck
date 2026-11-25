@@ -1,0 +1,51 @@
+[
+ {
+  "domain": "kovo.com",
+  "http": 200,
+  "status": [
+   "client transfer prohibited"
+  ],
+  "nameservers": [
+   "NS1.EXAMPLE.NET"
+  ],
+  "registration": "2013-04-08T18:33:35Z",
+  "expiration": "2036-04-08T18:33:35Z",
+  "handle": "1792310294_DOMAIN_COM-VRSN"
+ },
+ {
+  "domain": "veltrix.com",
+  "http": 200,
+  "status": [
+   "active"
+  ],
+  "nameservers": [
+   "NS1.EXAMPLE.NET"
+  ],
+  "registration": "2009-01-13T10:02:11Z",
+  "expiration": "2027-01-13T10:02:11Z",
+  "handle": "1517200408_DOMAIN_COM-VRSN"
+ },
+ {
+  "domain": "gestix.com",
+  "http": 200,
+  "status": [
+   "client delete prohibited"
+  ],
+  "nameservers": [
+   "NS1.EXAMPLE.NET"
+  ],
+  "registration": "2001-06-21T04:00:00Z",
+  "expiration": "2028-06-21T04:00:00Z",
+  "handle": "95760456_DOMAIN_COM-VRSN"
+ },
+ {
+  "domain": "kinetixopshq.com",
+  "http": 404,
+  "error": "not found"
+ },
+ {
+  "domain": "getkinetixops.com",
+  "http": 404,
+  "error": "not found"
+ }
+]
