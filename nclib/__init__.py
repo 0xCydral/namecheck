@@ -13,6 +13,7 @@ calls `nclib.cli.main`.  Modules:
   search    the web search engines and their result parsers
   verdict   the rules that turn evidence into TAKEN / RISKY / CLEAR
   check     one name: every lookup and the row it produces
-  report    the table, the Markdown and the JSON document
-  selftest  the live controls and the command line
+  report    the plain table, the Markdown and the JSON document
+  tui       the rich terminal view, used only when stdout is a terminal
+  cli       the command line, the live progress and the self-test
 """
