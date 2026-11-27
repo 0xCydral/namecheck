@@ -1,5 +1,12 @@
 # namecheck
 
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/assets/banner-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/assets/banner-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
+  <img src="docs/assets/banner.svg" alt="namecheck banner with CLEAR, RISKY and TAKEN verdict rows, with CLEAR selected" width="1600" style="width:100%;max-width:1600px;height:auto">
+</picture></p>
+
 Collect public facts about brand names, then rank them as `TAKEN`, `RISKY`, or `CLEAR` without a language model.
 
 **Status: alpha.** The checks use public services whose APIs and pages can change. Treat the output as a research shortlist, not a legal opinion.
@@ -11,11 +18,14 @@ Collect public facts about brand names, then rank them as `TAKEN`, `RISKY`, or `
 - Exports the same findings as JSON or Markdown for further review.
 - Uses only the Python standard library at runtime.
 
-<p align="center">
-  <a href="docs/assets/demo.gif"><img src="docs/assets/demo.gif" alt="Animated recording of a real namecheck run for the name Qyzvora: six registry controls resolve ok, the verdict card lands on CLEAR with score 0, eleven free domains appear, then the TMview and WIPO manual search links and the note that CLEAR is not legal clearance" width="920"></a>
-</p>
+<p align="center"><a href="docs/assets/demo.gif"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/demo-poster.png">
+  <img src="docs/assets/demo.gif" alt="Animated recording of a real namecheck run for the name Qyzvora: six registry controls resolve ok, the verdict card lands on CLEAR with score 0, eleven free domains appear, then the TMview and WIPO manual search links and the note that CLEAR is not legal clearance" width="1000">
+</picture></a></p>
 
 The animation replays the real output of one live run, captured on 2026-11-25. It executes no namecheck code when it is rendered. Live results can change, because the checks query public services.
+
+**Outcome:** Qyzvora came back `CLEAR` with score 0, eleven free domains, and two manual trademark searches. [Open the full-size demo](docs/assets/demo.gif). [Read the text equivalent](#text-equivalent). [See verdict limits](#what-each-verdict-means).
 
 <details>
 <summary>Text equivalent</summary>

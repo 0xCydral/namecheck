@@ -24,6 +24,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageSequence
 ROOT = Path(__file__).resolve().parents[1]
 TRANSCRIPT = ROOT / "scripts" / "demo_transcript.json"
 GIF = ROOT / "docs" / "assets" / "demo.gif"
+POSTER = ROOT / "docs" / "assets" / "demo-poster.png"
 README = ROOT / "README.md"
 
 W, H = 1000, 640
@@ -340,6 +341,20 @@ def build_gif(v):
     return buf.getvalue(), [f.convert("RGB") for f in frames], durations
 
 
+def write_poster():
+    with Image.open(GIF) as gif:
+        gif.seek(gif.n_frames - 1)
+        gif.convert("RGB").save(POSTER, optimize=True)
+
+
+def check_poster(expected):
+    if not POSTER.exists():
+        raise DemoError("docs/assets/demo-poster.png is missing; run python3 scripts/render_demo.py")
+    with Image.open(POSTER) as poster:
+        if poster.convert("RGB").tobytes() != expected.tobytes():
+            raise DemoError("demo-poster.png differs from the GIF's final frame")
+
+
 def check(v):
     data, expected, durations = build_gif(v)
     problems = []
@@ -369,11 +384,13 @@ def check(v):
         problems.append(f"final hold {decoded[-1][1]} ms, need at least {MIN_FINAL_HOLD} ms")
     if [ms for _, ms in decoded] != durations:
         problems.append("decoded frame durations differ from the render")
+    check_poster(expected[-1])
 
     readme = README.read_text(encoding="utf-8")
     stdout = json.loads(TRANSCRIPT.read_text(encoding="utf-8"))["stdout"]
     for need, why in ((stdout, "README text equivalent lacks the exact stdout"),
                       ("docs/assets/demo.gif", "README does not link docs/assets/demo.gif"),
+                       ("demo-poster.png", "README does not provide the reduced-motion poster"),
                       ("<details>", "README has no <details> block"),
                       ("2026-11-25", "README does not name the capture date")):
         if need not in readme:
@@ -398,6 +415,7 @@ def main(argv):
             data, frames, durations = build_gif(v)
             GIF.parent.mkdir(parents=True, exist_ok=True)
             GIF.write_bytes(data)
+            write_poster()
             print(f"wrote {GIF.relative_to(ROOT)}: {len(frames)} frames, {sum(durations)} ms, {len(data)} bytes")
     except (DemoError, OSError, ValueError, KeyError) as err:
         print(f"RESULT fail: {err}", file=sys.stderr)
