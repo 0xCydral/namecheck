@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 364" width="960" height="364" role="img" aria-labelledby="how-it-works-title how-it-works-desc">
+<title id="how-it-works-title">How namecheck turns a name into a verdict</title>
+<desc id="how-it-works-desc">Each name goes through five public checks, fixed weighted rules score the facts, and the result is a TAKEN, RISKY or CLEAR verdict with its evidence, written as a table, JSON or Markdown; services that cannot answer go to an unverified list.</desc>
+<defs>
+<marker id="how-it-works-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#65625f"/></marker>
+<marker id="how-it-works-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#197569"/></marker>
+</defs>
+
+<!-- panel: its own background, so the diagram reads on GitHub dark and light -->
+<rect x="0.5" y="0.5" width="959" height="363" rx="12" fill="#ffffff" stroke="#e3e3e3"/>
+
+<!-- connectors first, so boxes sit on top -->
+<g fill="none" stroke-width="1.5">
+<path d="M152 142 H200" stroke="#65625f" marker-end="url(#how-it-works-arrow)"/>
+<path d="M432 142 H480" stroke="#65625f" marker-end="url(#how-it-works-arrow)"/>
+<path d="M656 142 H704" stroke="#197569" marker-end="url(#how-it-works-arrow-accent)"/>
+<path d="M816 188 V268" stroke="#65625f" marker-end="url(#how-it-works-arrow)"/>
+<path d="M316 236 V284 a8 8 0 0 0 8 8 H480" stroke="#65625f" stroke-dasharray="5,4" marker-end="url(#how-it-works-arrow)"/>
+<path d="M656 292 H704" stroke="#65625f" stroke-dasharray="5,4" marker-end="url(#how-it-works-arrow)"/>
+</g>
+
+<!-- 1. names in -->
+<rect x="32" y="96" width="120" height="92" rx="6" fill="#ffffff"/>
+<rect x="32" y="96" width="120" height="92" rx="6" fill="#65625f" fill-opacity="0.08" stroke="#65625f" stroke-opacity="0.6"/>
+<text x="92" y="138" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1f1c17">Names</text>
+<text x="92" y="160" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#65625f">args or --file</text>
+
+<!-- 2. five public checks -->
+<rect x="200" y="48" width="232" height="188" rx="6" fill="#ffffff"/>
+<rect x="200" y="48" width="232" height="188" rx="6" fill="#ffffff" stroke="#1f1c17"/>
+<text x="216" y="78" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1f1c17">Five public checks</text>
+<line x1="216" y1="90" x2="416" y2="90" stroke="#e3e3e3"/>
+<g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1f1c17">
+<circle cx="222" cy="107" r="2.5" fill="#65625f"/><text x="234" y="112">US trademarks (USPTO)</text>
+<circle cx="222" cy="133" r="2.5" fill="#65625f"/><text x="234" y="138">Domains (RDAP, WHOIS)</text>
+<circle cx="222" cy="159" r="2.5" fill="#65625f"/><text x="234" y="164">Sites on those domains</text>
+<circle cx="222" cy="185" r="2.5" fill="#65625f"/><text x="234" y="190">Handles, packages, apps</text>
+<circle cx="222" cy="211" r="2.5" fill="#65625f"/><text x="234" y="216">Web search</text>
+</g>
+
+<!-- 3. fixed rules: the one focal node -->
+<rect x="480" y="96" width="176" height="92" rx="6" fill="#ffffff"/>
+<rect x="480" y="96" width="176" height="92" rx="6" fill="#197569" fill-opacity="0.08" stroke="#197569"/>
+<text x="568" y="130" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1f1c17">Fixed rules</text>
+<text x="568" y="152" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#197569">weighted score</text>
+<text x="568" y="170" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#197569">no language model</text>
+
+<!-- 4. verdict -->
+<rect x="704" y="96" width="224" height="92" rx="6" fill="#ffffff"/>
+<rect x="704" y="96" width="224" height="92" rx="6" fill="#ffffff" stroke="#1f1c17"/>
+<text x="816" y="130" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1f1c17">Verdict and evidence</text>
+<text x="816" y="152" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#1f1c17">TAKEN · RISKY · CLEAR</text>
+<text x="816" y="170" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#65625f">reasons and links for each</text>
+
+<!-- 5. report out -->
+<rect x="704" y="268" width="224" height="48" rx="6" fill="#ffffff"/>
+<rect x="704" y="268" width="224" height="48" rx="6" fill="#ffffff" stroke="#1f1c17"/>
+<text x="816" y="289" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f1c17">Table, JSON or Markdown</text>
+<text x="816" y="306" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#65625f">--json  --md</text>
+
+<!-- optional: unverified list -->
+<rect x="480" y="268" width="176" height="48" rx="6" fill="#ffffff"/>
+<rect x="480" y="268" width="176" height="48" rx="6" fill="#65625f" fill-opacity="0.05" stroke="#65625f" stroke-dasharray="5,4"/>
+<text x="568" y="289" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f1c17">Unverified list</text>
+<text x="568" y="306" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="11" fill="#65625f">never read as free</text>
+
+<!-- legend strip -->
+<line x1="32" y1="334" x2="928" y2="334" stroke="#e3e3e3"/>
+<g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#65625f">
+<line x1="32" y1="349" x2="60" y2="349" stroke="#65625f" stroke-width="1.5"/>
+<text x="68" y="353">Every run</text>
+<line x1="160" y1="349" x2="188" y2="349" stroke="#65625f" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="196" y="353">Only when a service cannot answer</text>
+</g>
+</svg>

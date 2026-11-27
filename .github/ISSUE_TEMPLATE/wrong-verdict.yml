@@ -1,0 +1,67 @@
+name: Wrong verdict
+description: A name came back TAKEN, RISKY or CLEAR and the evidence says otherwise.
+title: "Wrong verdict: "
+labels: ["wrong-verdict"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form when a rule or a check gives a verdict you can show is wrong. `CLEAR` is not legal clearance, so a name that is `CLEAR` but taken in a register namecheck does not query is a known limit, not a bug.
+        Check names you can share publicly.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: The name you checked.
+      placeholder: Kovo
+    validations:
+      required: true
+  - type: dropdown
+    id: got
+    attributes:
+      label: Verdict you got
+      options:
+        - TAKEN
+        - RISKY
+        - CLEAR
+    validations:
+      required: true
+  - type: dropdown
+    id: expected
+    attributes:
+      label: Verdict you expected
+      options:
+        - TAKEN
+        - RISKY
+        - CLEAR
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why you expected it
+      description: What did namecheck miss or over-weigh? Link the mark, site, package or page.
+    validations:
+      required: true
+  - type: textarea
+    id: json
+    attributes:
+      label: JSON output for the name
+      description: Run `namecheck NAME --json out.json` and paste the entry for that one name from `out.json`.
+      render: json
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: The commit of your checkout, or `0.1.0a0` for a build of this version.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rerun
+    attributes:
+      label: Checks
+      options:
+        - label: I ran the check again and got the same verdict. Public services change, so results can too.
+          required: true
