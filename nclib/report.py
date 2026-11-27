@@ -25,9 +25,21 @@ def top_reason(row):
     return row["reasons"][0]["text"] if row["reasons"] else ""
 
 
-def render(rows, controls, out=sys.stdout):
+def sorted_rows(rows):
     order = {"CLEAR": 0, "RISKY": 1, "TAKEN": 2}
-    rows = sorted(rows, key=lambda r: (order.get(r["verdict"], 3), r["score"], r["name"]))
+    return sorted(rows, key=lambda r: (order.get(r["verdict"], 3), r["score"], r["name"]))
+
+
+def com_status(r, missing="none"):
+    """What sits on NAME.com: "free", the site class, or `missing`."""
+    n = r["name"].lower() + ".com"
+    if (r["domains"].get(n) or {}).get("status") == "free":
+        return "free"
+    return (r["sites"].get(n) or {}).get("class", missing)
+
+
+def render(rows, controls, out=sys.stdout):
+    rows = sorted_rows(rows)
     p = lambda s="": print(s, file=out)
     p("namecheck %s   controls: %s" % (
         now_iso(), " ".join("%s=%s" % (k, "ok" if v.get("ok") else "FAIL")
@@ -38,9 +50,7 @@ def render(rows, controls, out=sys.stdout):
                                             "FREE", "TOP REASON"))
     p("-" * (w + 8 + 8 + 16 + 7 + 40))
     for r in rows:
-        com = (r["sites"].get(r["name"].lower() + ".com") or {}).get("class", "none")
-        if (r["domains"].get(r["name"].lower() + ".com") or {}).get("status") == "free":
-            com = "free"
+        com = com_status(r)
         p("%-*s  %-6s  %6d  %-14s  %5d  %s" % (w, r["name"], r["verdict"], r["score"],
                                                com, r["free_alternatives"],
                                                top_reason(r)[:70]))
@@ -80,15 +90,11 @@ def render(rows, controls, out=sys.stdout):
 
 
 def render_md(rows, controls):
-    order = {"CLEAR": 0, "RISKY": 1, "TAKEN": 2}
-    rows = sorted(rows, key=lambda r: (order.get(r["verdict"], 3), r["score"], r["name"]))
+    rows = sorted_rows(rows)
     L = ["# Name check %s" % now_iso(), "", "| Name | Verdict | Score | NAME.com | Free alt | Top reason |",
          "|---|---|---|---|---|---|"]
     for r in rows:
-        n = r["name"].lower()
-        com = (r["sites"].get(n + ".com") or {}).get("class", "-")
-        if (r["domains"].get(n + ".com") or {}).get("status") == "free":
-            com = "free"
+        com = com_status(r, "-")
         L.append("| %s | %s | %d | %s | %d | %s |" % (r["name"], r["verdict"], r["score"],
                                                       com, r["free_alternatives"],
                                                       top_reason(r).replace("|", "\\|")[:90]))

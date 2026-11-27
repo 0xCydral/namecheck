@@ -345,6 +345,64 @@ class TestNetworkClients(unittest.TestCase):
                 whois_query("whois.example", "example.com", timeout=0)
 
 
+try:
+    from rich.console import Console
+    from nclib.tui import render_rich
+except ImportError:  # the plain report covers this case; there is nothing to skip-test
+    Console = None
+
+
+def _row(name, verdict, score, reasons, **extra):
+    row = {"name": name, "verdict": verdict, "score": score, "free_alternatives": 5,
+           "reasons": [{"kind": k, "weight": "x", "text": t, "serial": None, "url": u}
+                       for k, t, u in reasons],
+           "domains": {}, "sites": {}, "handles": {}, "apps": {}, "uspto": {},
+           "search": {"results": []}, "unverified": []}
+    row.update(extra)
+    return row
+
+
+RICH_ROWS = [
+    _row("Stripe", "TAKEN", 180, [("taken", "stripe.com is a software site: Stripe", None)],
+         sites={"stripe.com": {"class": "software", "title": "Stripe"}}),
+    _row("Lumen", "RISKY", 55, [("risky", "GitHub Organization/lumen exists",
+                                 "https://github.com/lumen")],
+         domains={"lumen.app": {"status": "free"}, "lumen.dev": {"status": "registered"}},
+         sites={"lumen.dev": {"class": "parked", "title": "For sale"}},
+         search={"results": [{"title": "Lumen hit", "url": "https://example.com/lumen"}]},
+         unverified=["itunes"]),
+    _row("Veltrio", "CLEAR", 0, [("clear", "No mark, site, handle or search hit found", None)],
+         domains={"veltrio.com": {"status": "free"}}),
+]
+
+
+if Console is not None:
+    class TestRichUi(unittest.TestCase):
+        def render(self, width):
+            console = Console(record=True, width=width, force_terminal=True)
+            render_rich(RICH_ROWS, {"com": {"ok": True}, "io-whois": {"ok": False}}, console)
+            return console.export_text()
+
+        def test_every_verdict_and_the_taken_reason_show(self):
+            out = self.render(100)
+            for word in ("TAKEN", "RISKY", "CLEAR", "stripe.com is a software site"):
+                self.assertIn(word, out)
+            self.assertIn("io-whois FAIL", out)
+
+        def test_links_unverified_and_disclaimer_keep_their_text(self):
+            out = self.render(100)
+            self.assertIn("tmdn.org/tmview", out)
+            self.assertIn("branddb.wipo.int", out)
+            self.assertIn("veltrio.com", out)
+            self.assertIn("itunes", out)
+            self.assertIn("Use the manual links, then a lawyer", out.replace("\n", " "))
+
+        def test_it_still_renders_at_80_columns(self):
+            out = self.render(80)
+            self.assertIn("Veltrio", out)
+            self.assertTrue(all(len(line) <= 80 for line in out.splitlines()))
+
+
 def run():
     """Run every test, print one `ok`/`FAIL` line per case, and fail on a skipped case.
 

@@ -14,7 +14,7 @@ Options: --json PATH, --md PATH, --jobs N (default 16), --no-cache, --no-search,
 
 "Clear" means "nothing found by these checks". TMview, WIPO and national registers are not
 scraped, and a search engine can miss a company: read a CLEAR as a cheaper next step, not a
-clearance. Standard library only.
+clearance. The terminal UI uses rich; piped output is plain text.
 """
 import sys
 from pathlib import Path

@@ -17,6 +17,72 @@ from .uspto import Trademarks
 from .util import safe_name
 
 
+try:  # rich is optional: without it, or off a TTY, the plain report runs.
+    from rich.console import Console
+    from .tui import render_rich
+except ImportError:
+    Console = render_rich = None
+
+
+class Progress:
+    """Progress on stderr: a rich display on a TTY, the original plain lines otherwise."""
+
+    def __init__(self, total):
+        self.total, self.count = total, 0
+        self.live = None
+        if Console is not None and sys.stderr.isatty():
+            from rich.progress import (BarColumn, MofNCompleteColumn, SpinnerColumn,
+                                       TextColumn, TimeElapsedColumn)
+            from rich.progress import Progress as RichProgress
+            self.live = RichProgress(
+                SpinnerColumn(), TextColumn("{task.description}"), BarColumn(bar_width=30),
+                MofNCompleteColumn(), TimeElapsedColumn(),
+                console=Console(stderr=True), transient=True)
+            self.controls = self.live.add_task("registry controls", total=1)
+            self.names = self.live.add_task("names", total=total, start=False)
+        else:
+            print("namecheck: %d names, controls running" % total, file=sys.stderr)
+
+    def __enter__(self):
+        if self.live:
+            self.live.start()
+        return self
+
+    def __exit__(self, *exc):
+        if self.live:
+            self.live.stop()
+
+    def controls_done(self, secs):
+        if self.live:
+            self.live.update(self.controls, completed=1, description="registry controls")
+            self.live.start_task(self.names)
+        else:
+            print("namecheck: controls %.1fs" % secs, file=sys.stderr)
+
+    def failed(self, name, err):
+        msg = "namecheck: %s failed: %s" % (name, err)
+        if self.live:
+            self.live.console.print(msg, markup=False, highlight=False)
+        else:
+            print(msg, file=sys.stderr)
+
+    def name_done(self, name):
+        self.count += 1
+        if self.live:
+            self.live.update(self.names, advance=1,
+                             description="names, last: %s" % name)
+        else:
+            print("namecheck: %d/%d done (%s)" % (self.count, self.total, name),
+                  file=sys.stderr)
+
+    def finish(self, secs):
+        msg = "namecheck: %d names in %.1fs" % (self.total, secs)
+        if self.live:
+            self.live.console.print(msg, style="dim", markup=False, highlight=False)
+        else:
+            print(msg, file=sys.stderr)
+
+
 def selftest(http):
     ok = True
 
@@ -110,24 +176,24 @@ def main(argv=None):
         return 2
     ctx = build_ctx(args)
     t0 = time.time()
-    print("namecheck: %d names, controls running" % len(names), file=sys.stderr)
-    ctx["controls"] = ctx["domains"].controls()
-    t1 = time.time()
-    print("namecheck: controls %.1fs" % (t1 - t0), file=sys.stderr)
-    rows = []
-    with ThreadPoolExecutor(max_workers=max(1, min(args.jobs, len(names)))) as pool:
-        futs = {pool.submit(check_name, n, ctx): n for n in names}
-        done = 0
-        for f in as_completed(futs):
-            try:
-                rows.append(f.result())
-            except Exception as e:
-                print("namecheck: %s failed: %s" % (futs[f], e), file=sys.stderr)
-            done += 1
-            print("namecheck: %d/%d done (%s)" % (done, len(names), futs[f]),
-                  file=sys.stderr)
-    print("namecheck: %d names in %.1fs" % (len(names), time.time() - t0), file=sys.stderr)
-    render(rows, ctx["controls"])
+    prog = Progress(len(names))
+    with prog:
+        ctx["controls"] = ctx["domains"].controls()
+        prog.controls_done(time.time() - t0)
+        rows = []
+        with ThreadPoolExecutor(max_workers=max(1, min(args.jobs, len(names)))) as pool:
+            futs = {pool.submit(check_name, n, ctx): n for n in names}
+            for f in as_completed(futs):
+                try:
+                    rows.append(f.result())
+                except Exception as e:
+                    prog.failed(futs[f], e)
+                prog.name_done(futs[f])
+        prog.finish(time.time() - t0)
+    if Console is not None and sys.stdout.isatty():
+        render_rich(rows, ctx["controls"], Console())
+    else:
+        render(rows, ctx["controls"])
     if args.md:
         write_text(args.md, render_md(rows, ctx["controls"]))
     if args.json:

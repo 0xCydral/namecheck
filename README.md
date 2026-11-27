@@ -16,46 +16,14 @@ Collect public facts about brand names, then rank them as `TAKEN`, `RISKY`, or `
 - Checks US trademarks, domains, websites, developer handles, packages, apps, and web search results.
 - Shows the evidence behind each verdict and links to manual trademark searches.
 - Exports the same findings as JSON or Markdown for further review.
-- Uses only the Python standard library at runtime.
+- Needs only `rich` for the terminal UI; output falls back to plain text when piped.
 
 <p align="center"><a href="docs/assets/demo.gif"><picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/demo-poster.png">
-  <img src="docs/assets/demo.gif" alt="Animated recording of a real namecheck run for the name Qyzvora: six registry controls resolve ok, the verdict card lands on CLEAR with score 0, eleven free domains appear, then the TMview and WIPO manual search links and the note that CLEAR is not legal clearance" width="1000">
+  <img src="docs/assets/demo.gif" alt="Terminal recording of namecheck notion fernwick gemvari: a progress bar, then a table with gemvari CLEAR, fernwick RISKY and notion TAKEN, a detail panel for each non-taken name with free domains, search hits and trademark links, and the closing note that CLEAR is not legal clearance" width="1000">
 </picture></a></p>
 
-The animation replays the real output of one live run, captured on 2026-11-25. It executes no namecheck code when it is rendered. Live results can change, because the checks query public services.
-
-**Outcome:** Qyzvora came back `CLEAR` with score 0, eleven free domains, and two manual trademark searches. [Open the full-size demo](docs/assets/demo.gif). [Read the text equivalent](#text-equivalent). [See verdict limits](#what-each-verdict-means).
-
-<details>
-<summary>Text equivalent</summary>
-
-Real stdout of `python3 namecheck --no-cache Qyzvora --json demo-result.json`, captured 2026-11-25T05:58:11Z (exit code 0):
-
-```text
-namecheck 2026-11-25T05:58:11Z   controls: com=ok app=ok dev=ok ai=ok io-whois=ok co-whois=ok
-
-NAME     VERDICT   SCORE  NAME.COM         FREE  TOP REASON
---------------------------------------------------------------------------------------
-Qyzvora  CLEAR        0  free                6  No mark, site, handle or search hit found
-
-== Qyzvora: CLEAR (score 0)
-   - No mark, site, handle or search hit found
-   free domains: getqyzvora.com, qyzvora.ai, qyzvora.app, qyzvora.co, qyzvora.com, qyzvora.dev, qyzvora.io, qyzvoraapp.com, qyzvorahq.com, tryqyzvora.com, useqyzvora.com
-   manual: TMview https://www.tmdn.org/tmview/#/tmview/results?page=1&pageSize=30&criteria=C&basicSearch=Qyzvora
-   manual: WIPO Global Brand Database https://branddb.wipo.int/en/similarname?sort=score%20desc&start=0&searchType=business&q=Qyzvora
-
-== unverified
-   none
-
-A CLEAR verdict means no check here found anything. Registers not scraped: TMview,
-WIPO, EUIPO and every national office; a search engine can miss a company. Use the
-manual links, then a lawyer, before committing to a name.
-```
-
-The full capture (stdout, stderr, exit code) is in [`scripts/demo_transcript.json`](scripts/demo_transcript.json). Rebuild the GIF with `python3 scripts/render_demo.py` and verify it with `python3 scripts/render_demo.py --check`. Rebuilding needs Pillow and an installed monospace font; `NAMECHECK_DEMO_FONT` can select another font file.
-
-</details>
+This is a [vhs](https://github.com/charmbracelet/vhs) recording of a live run, made with `vhs docs/demo.tape` on 2026-11-27. The run took 112.7 s, mostly the 57 USPTO records for `notion`; `docs/cut_demo.sh` cuts that wait down to its first seconds, the way `asciinema --idle-time-limit` does, and the on-screen timer shows the real time. Results can change, because the checks query public services.
 
 ## How a name is checked
 
@@ -102,7 +70,7 @@ The console table sorts `CLEAR`, then `RISKY`, then `TAKEN`, with lower scores f
 - Internet access for live checks.
 - Optional: the GitHub CLI (`gh`) for authenticated GitHub lookups. The unauthenticated API is used when `gh` is unavailable or cannot answer.
 
-There are no runtime dependencies outside the standard library. Package builds use `setuptools`.
+The only runtime dependency is `rich`, used for the terminal UI; the checks themselves use the standard library. Package builds use `setuptools`.
 
 ### Install
 
