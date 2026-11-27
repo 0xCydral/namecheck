@@ -12,35 +12,38 @@ Collect public facts about brand names, then rank them as `TAKEN`, `RISKY`, or `
 - Uses only the Python standard library at runtime.
 
 <p align="center">
-  <a href="docs/assets/demo.gif"><img src="docs/assets/demo.gif" alt="Animated offline namecheck run for the invented brand Qyzvora, showing RISKY evidence, score 47, and pypi in the unverified list" width="920"></a>
+  <a href="docs/assets/demo.gif"><img src="docs/assets/demo.gif" alt="Animated recording of a real namecheck run for the name Qyzvora: six registry controls resolve ok, the verdict card lands on CLEAR with score 0, eleven free domains appear, then the TMview and WIPO manual search links and the note that CLEAR is not legal clearance" width="920"></a>
 </p>
 
-`python3 scripts/render_demo.py --capture` runs invented evidence for `Qyzvora` through the real offline verdict and report path without live requests, producing `RISKY` (score 47) from a class 35 mark and blocked `.com`, with `pypi` unverified.
+The animation replays the real output of one live run, captured on 2026-11-25. It executes no namecheck code when it is rendered. Live results can change, because the checks query public services.
 
 <details>
 <summary>Text equivalent</summary>
 
-All evidence is invented. The verdict and report text come from namecheck's real offline code path.
+Real stdout of `python3 namecheck --no-cache Qyzvora --json demo-result.json`, captured 2026-11-25T05:58:11Z (exit code 0):
 
 ```text
-$ python3 scripts/render_demo.py --capture
-namecheck offline fixture   controls: -
+namecheck 2026-11-25T05:58:11Z   controls: com=ok app=ok dev=ok ai=ok io-whois=ok co-whois=ok
 
 NAME     VERDICT   SCORE  NAME.COM         FREE  TOP REASON
-Qyzvora  RISKY       47  blocked             2  Exact mark QYZVORA (class 035 only) alive: Fixture Owner
+--------------------------------------------------------------------------------------
+Qyzvora  CLEAR        0  free                6  No mark, site, handle or search hit found
 
-== Qyzvora: RISKY (score 47)
-   - Exact mark QYZVORA (class 035 only) alive: Fixture Owner
-   - qyzvora.com is blocked: Example access challenge [https://qyzvora.com/]
-   free domains: getqyzvora.com, useqyzvora.com
+== Qyzvora: CLEAR (score 0)
+   - No mark, site, handle or search hit found
+   free domains: getqyzvora.com, qyzvora.ai, qyzvora.app, qyzvora.co, qyzvora.com, qyzvora.dev, qyzvora.io, qyzvoraapp.com, qyzvorahq.com, tryqyzvora.com, useqyzvora.com
+   manual: TMview https://www.tmdn.org/tmview/#/tmview/results?page=1&pageSize=30&criteria=C&basicSearch=Qyzvora
+   manual: WIPO Global Brand Database https://branddb.wipo.int/en/similarname?sort=score%20desc&start=0&searchType=business&q=Qyzvora
 
 == unverified
-   Qyzvora      pypi
+   none
 
-RESULT Qyzvora: RISKY | score 47 | unverified: pypi
+A CLEAR verdict means no check here found anything. Registers not scraped: TMview,
+WIPO, EUIPO and every national office; a search engine can miss a company. Use the
+manual links, then a lawyer, before committing to a name.
 ```
 
-The full captured report and exact rebuild command are in [`scripts/demo_transcript.json`](scripts/demo_transcript.json). Rebuilding the GIF needs Pillow and a monospace font; `NAMECHECK_DEMO_FONT` can select another font file.
+The full capture (stdout, stderr, exit code) is in [`scripts/demo_transcript.json`](scripts/demo_transcript.json). Rebuild the GIF with `python3 scripts/render_demo.py` and verify it with `python3 scripts/render_demo.py --check`. Rebuilding needs Pillow and an installed monospace font; `NAMECHECK_DEMO_FONT` can select another font file.
 
 </details>
 

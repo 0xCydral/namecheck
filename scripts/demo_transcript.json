@@ -1,89 +1,15 @@
 {
   "schema_version": 1,
-  "capture": {
-    "command": "python3 scripts/render_demo.py --capture",
-    "action": "Build invented evidence with test_namecheck.mk, then render it with nclib.report.render.",
-    "source": "test_namecheck.mk -> nclib.verdict.verdict_for -> nclib.report.render",
-    "rebuild_command": "python3 scripts/render_demo.py --capture",
-    "network": false
+  "captured_at": "2026-11-25T05:58:11Z",
+  "command": "python3 namecheck --no-cache Qyzvora --json demo-result.json",
+  "exit_code": 0,
+  "stdout": "namecheck 2026-11-25T05:58:11Z   controls: com=ok app=ok dev=ok ai=ok io-whois=ok co-whois=ok\n\nNAME     VERDICT   SCORE  NAME.COM         FREE  TOP REASON\n--------------------------------------------------------------------------------------\nQyzvora  CLEAR        0  free                6  No mark, site, handle or search hit found\n\n== Qyzvora: CLEAR (score 0)\n   - No mark, site, handle or search hit found\n   free domains: getqyzvora.com, qyzvora.ai, qyzvora.app, qyzvora.co, qyzvora.com, qyzvora.dev, qyzvora.io, qyzvoraapp.com, qyzvorahq.com, tryqyzvora.com, useqyzvora.com\n   manual: TMview https://www.tmdn.org/tmview/#/tmview/results?page=1&pageSize=30&criteria=C&basicSearch=Qyzvora\n   manual: WIPO Global Brand Database https://branddb.wipo.int/en/similarname?sort=score%20desc&start=0&searchType=business&q=Qyzvora\n\n== unverified\n   none\n\nA CLEAR verdict means no check here found anything. Registers not scraped: TMview,\nWIPO, EUIPO and every national office; a search engine can miss a company. Use the\nmanual links, then a lawyer, before committing to a name.\n",
+  "stderr": "namecheck: 1 names, controls running\nnamecheck: controls 4.7s\nnamecheck: 1/1 done (Qyzvora)\nnamecheck: 1 names in 10.1s\n",
+  "network": {
+    "used_at_capture": true,
+    "used_at_render": false,
+    "note": "The capture was a live run that queried public services, so a new run can give different results. Rendering reads this file and makes no network call."
   },
-  "demo": {
-    "name": "Qyzvora",
-    "invented": true,
-    "output": "namecheck offline fixture   controls: -\n\nNAME     VERDICT   SCORE  NAME.COM         FREE  TOP REASON\n--------------------------------------------------------------------------------------\nQyzvora  RISKY       47  blocked             2  Exact mark QYZVORA (class 035 only) alive: Fixture Owner\n\n== Qyzvora: RISKY (score 47)\n   - Exact mark QYZVORA (class 035 only) alive: Fixture Owner\n   - qyzvora.com is blocked: Example access challenge [https://qyzvora.com/]\n   free domains: getqyzvora.com, useqyzvora.com\n   taken: qyzvora.app        ?         \n   taken: qyzvora.com        blocked   Example access challenge\n   taken: qyzvoraapp.com     ?         \n   taken: qyzvorahq.com      ?         \n   taken: tryqyzvora.com     ?         \n   manual: TMview https://www.tmdn.org/tmview/#/tmview/results?page=1&pageSize=30&criteria=C&basicSearch=Qyzvora\n   manual: WIPO Global Brand Database https://branddb.wipo.int/en/similarname?sort=score%20desc&start=0&searchType=business&q=Qyzvora\n\n== unverified\n   Qyzvora      pypi\n\nA CLEAR verdict means no check here found anything. Registers not scraped: TMview,\nWIPO, EUIPO and every national office; a search engine can miss a company. Use the\nmanual links, then a lawyer, before committing to a name.\nRESULT Qyzvora: RISKY | score 47 | unverified: pypi\n",
-    "display": [
-      {
-        "tone": "muted",
-        "text": "namecheck offline fixture   controls: -"
-      },
-      {
-        "tone": "muted",
-        "text": ""
-      },
-      {
-        "tone": "muted",
-        "text": "NAME     VERDICT   SCORE  NAME.COM         FREE  TOP REASON"
-      },
-      {
-        "tone": "warning",
-        "text": "Qyzvora  RISKY       47  blocked             2  Exact mark QYZVORA (class 035 only) alive: Fixture Owner"
-      },
-      {
-        "tone": "muted",
-        "text": ""
-      },
-      {
-        "tone": "heading",
-        "text": "== Qyzvora: RISKY (score 47)"
-      },
-      {
-        "tone": "body",
-        "text": "   - Exact mark QYZVORA (class 035 only) alive: Fixture Owner"
-      },
-      {
-        "tone": "body",
-        "text": "   - qyzvora.com is blocked: Example access challenge [https://qyzvora.com/]"
-      },
-      {
-        "tone": "body",
-        "text": "   free domains: getqyzvora.com, useqyzvora.com"
-      },
-      {
-        "tone": "muted",
-        "text": ""
-      },
-      {
-        "tone": "heading",
-        "text": "== unverified"
-      },
-      {
-        "tone": "warning",
-        "text": "   Qyzvora      pypi"
-      },
-      {
-        "tone": "muted",
-        "text": ""
-      },
-      {
-        "tone": "result",
-        "text": "RESULT Qyzvora: RISKY | score 47 | unverified: pypi"
-      }
-    ],
-    "result": {
-      "verdict": "RISKY",
-      "score": 47,
-      "free_alternatives": 2,
-      "unverified": [
-        "pypi"
-      ]
-    }
-  },
-  "render": {
-    "width": 920,
-    "height": 556,
-    "font_size": 16,
-    "line_height": 24,
-    "rows": 20,
-    "final_hold_ms": 2500
-  }
+  "provenance": "stdout, stderr and exit code copied byte for byte from one live run of the command above. The GIF renderer reads this file only and executes no namecheck code.",
+  "rebuild_command": "python3 scripts/render_demo.py"
 }
