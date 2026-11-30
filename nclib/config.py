@@ -6,7 +6,7 @@ and no rule is edited here without meaning to change a verdict.
 import re
 from datetime import timedelta
 
-UA_TOOL = "namecheck/0.1.0"
+UA_TOOL = "namecheck/1.0.0"
 NAME_RE = re.compile(r"^[A-Za-z][A-Za-z0-9-]{1,30}$")
 MAX_BODY = 512 * 1024
 CACHE_TTL = timedelta(days=7)

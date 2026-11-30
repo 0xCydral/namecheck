@@ -12,12 +12,9 @@
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="License MIT"></a>
 <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11 or newer">
 <a href="https://github.com/0xCydral/namecheck/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/0xCydral/namecheck/ci.yml?style=for-the-badge&label=CI" alt="CI status"></a>
-<img src="https://img.shields.io/badge/Status-alpha-orange?style=for-the-badge" alt="Status: alpha">
+<img src="https://img.shields.io/badge/version-1.0.0-blue?style=for-the-badge" alt="Version 1.0.0">
 
 </div>
-
-> [!WARNING]
-> namecheck is alpha. The checks use public services whose APIs and pages can change. Treat the output as a research shortlist, not a legal opinion.
 
 **Users:** [What this is](#what-this-is) · [Status](#status) · [How it works](#how-it-works) · [What the verdicts mean](#what-the-verdicts-mean) · [What you need](#what-you-need) · [Install](#install) · [Run it](#run-it) · [Troubleshooting and FAQ](#troubleshooting-and-faq) · [Contributing](#contributing) · [Legal](#legal)
 
@@ -41,7 +38,7 @@ The recording runs `namecheck notion fernwick gemvari` and ends with `gemvari` C
 
 ## Status
 
-Alpha. The tool runs end to end and its rules are covered by offline tests, but the sources it reads can change without notice.
+Version 1.0.0. The tool runs end to end and its rules are covered by offline tests, but the sources it reads can change without notice. The checks use public services whose APIs and pages can change. Treat the output as a research shortlist, not a legal opinion.
 
 In one session on 2026-11-27, 13 invented brand-style names came back `TAKEN` and 2 came back `RISKY`. Only 1 probed name came back `CLEAR`. That is one session, not a statistic. It is why every verdict lists its evidence.
 
@@ -214,7 +211,7 @@ No. It means none of the rules matched. TMview, WIPO, EUIPO and national registe
 <details>
 <summary><b>What leaves my machine?</b></summary>
 
-The names you check. They go to the public services listed under [Status](#status): the USPTO, domain registries, the websites themselves, GitHub, npm, PyPI, crates.io, the App Store, DuckDuckGo and Bing. Requests carry the user agent `namecheck/0.1.0`.
+The names you check. They go to the public services listed under [Status](#status): the USPTO, domain registries, the websites themselves, GitHub, npm, PyPI, crates.io, the App Store, DuckDuckGo and Bing. Requests carry the user agent `namecheck/1.0.0`.
 
 </details>
 
@@ -269,7 +266,7 @@ A run exits with code 0, even when every name is `TAKEN`. It exits with code 2 w
 
 Responses are cached for seven days. Cache writes use unique temporary files and atomic replacement. A corrupt entry is treated as a miss. If the cache directory cannot be created, the run continues without caching.
 
-- HTTP requests send `User-Agent: namecheck/0.1.0` and verify TLS certificates.
+- HTTP requests send `User-Agent: namecheck/1.0.0` and verify TLS certificates.
 - The default HTTP timeout is 20 seconds, with a whole-request deadline two seconds later. Site reads use 8 seconds, search requests use 8 or 12 seconds, and USPTO requests use 25 seconds.
 - WHOIS uses one 12-second deadline for connection, sending and reading. Extra-domain DNS checks use the operating system resolver.
 - The client allows four requests in flight per host. USPTO is limited to three requests per second. DuckDuckGo and Bing searches are paced.

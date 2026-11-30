@@ -323,7 +323,7 @@ class TestNetworkClients(unittest.TestCase):
             with mock.patch.object(client, "_request", side_effect=fake_request):
                 result = client.fetch("https://example.com/", no_cache=True)
         self.assertEqual(result["http"], 200)
-        self.assertEqual(seen["user_agent"], "namecheck/0.1.0")
+        self.assertEqual(seen["user_agent"], "namecheck/1.0.0")
         self.assertEqual(seen["limit"], 20)
 
     def test_whois_has_a_whole_query_deadline(self):
