@@ -3,11 +3,15 @@ from concurrent.futures import ThreadPoolExecutor
 
 from .domains import domain_list, resolving_sites
 from .handles import github_lookup, itunes_lookup, package_lookup
+from .util import label
 from .verdict import verdict_for
 
 
 def check_name(name, ctx):
-    n = name.lower()
+    # Trademarks, App Store and web search take the name as written; domains and handles
+    # take its joined label.
+    lab = label(name)
+    n = lab.lower()
     tm = ctx["tm"].screen(name)
     dlist = domain_list(name)
     domains = {}
@@ -40,7 +44,7 @@ def check_name(name, ctx):
     handles = {}
     apps = {}
     jobs = {
-        "github": lambda: github_lookup(name, ctx["http"]),
+        "github": lambda: github_lookup(lab, ctx["http"]),
         "npm": lambda: package_lookup("npm", n, ctx["http"]),
         "pypi": lambda: package_lookup("pypi", n, ctx["http"]),
         "crates": lambda: package_lookup("crates", n, ctx["http"]),

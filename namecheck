@@ -7,7 +7,7 @@ app-store titles, a web search, and ready-made manual links. A rule then scores 
 TAKEN, RISKY or CLEAR, with the evidence behind every verdict.
 
   namecheck NAME [NAME...]
-  namecheck --file names.txt          # whitespace- or newline-separated; `-` reads stdin
+  namecheck --file names.txt          # one name per line, spaces allowed; `-` reads stdin
   namecheck --selftest                # every live control, one line each
 
 Options: --json PATH, --md PATH, --jobs N (default 16), --no-cache, --no-search, --selftest.

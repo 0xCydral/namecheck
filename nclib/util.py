@@ -12,8 +12,15 @@ def now_iso():
 
 
 def safe_name(raw):
-    """Hostile input: a name from a model or a file must be a plain label."""
-    return bool(config.NAME_RE.match(raw or ""))
+    """Hostile input: plain words, one space apart, whose joined label fits a domain."""
+    raw = raw or ""
+    return (bool(config.NAME_RE.match(raw)) and len(raw) <= config.NAME_MAX
+            and 2 <= len(label(raw)) <= 31)
+
+
+def label(name):
+    """The form a domain or handle can hold: 'AC Software' -> 'ACSoftware'."""
+    return name.replace(" ", "")
 
 
 def levenshtein(a, b):

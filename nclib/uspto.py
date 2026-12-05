@@ -46,7 +46,7 @@ class Trademarks:
 
     def screen(self, name):
         """Exact and one-edit marks, alive, in classes 9/35/36/42. Pure given rows."""
-        q = "WD:%s~1 AND LD:true AND IC:(009 OR 035 OR 036 OR 042)" % name.upper()
+        q = "%s AND LD:true AND IC:(009 OR 035 OR 036 OR 042)" % wordmark_query(name)
         rows, total, http = self.hits(q)
         if http != 200:
             return {"query": q, "http": http, "total": None, "exact": [], "near": [],
@@ -72,6 +72,13 @@ class Trademarks:
             (exact if dist == 0 else near).append(item)
         return {"query": q, "http": http, "total": total, "exact": exact,
                 "near": near, "unverified": False}
+
+
+def wordmark_query(name):
+    """One word gets a one-edit fuzzy match; several words are matched as a phrase."""
+    if " " in name:
+        return 'WD:"%s"' % name.upper()
+    return "WD:%s~1" % name.upper()
 
 
 def _owner_text(owner):

@@ -157,15 +157,17 @@ def main(argv=None):
         return selftest(build_ctx(args)["http"])
     raw = list(args.names)
     if args.file:
-        if args.file == "-":
-            raw += sys.stdin.read().split()
-        else:
-            raw += Path(args.file).read_text().split()
+        # One name per line: a name may hold spaces ("AC Software").
+        text = sys.stdin.read() if args.file == "-" else Path(args.file).read_text()
+        raw += text.splitlines()
     names, seen = [], set()
     for r in raw:
+        r = " ".join(r.split())
+        if not r:
+            continue
         if not safe_name(r):
-            print("namecheck: skipping %r (need [A-Za-z][A-Za-z0-9-]{1,30})" % r,
-                  file=sys.stderr)
+            print("namecheck: skipping %r (need words of letters, digits or hyphens, "
+                  "2-31 characters without spaces)" % r, file=sys.stderr)
             continue
         if r.lower() in seen:
             continue

@@ -1,6 +1,7 @@
 """The verdict rules: evidence in, TAKEN / RISKY / CLEAR out, with the reason for each."""
 from . import config
 from .search import exact_software_hit
+from .util import label
 
 WEIGHTS = {
     "trademark_exact_9_42": 100,
@@ -22,7 +23,7 @@ def verdict_for(name, tm, domains, sites, handles, apps, search):
     """Every verdict lists its reasons, each with the evidence behind it."""
     reasons = []
     score = 0
-    n = name.lower()
+    n = label(name).lower()
     taken = risky = False
 
     exact = (tm or {}).get("exact", [])

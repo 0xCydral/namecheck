@@ -25,7 +25,8 @@ from nclib.httpcache import Cache, Http  # noqa: E402
 from nclib.search import exact_software_hit  # noqa: E402
 from nclib.sites import classify_page  # noqa: E402
 from nclib.util import (classes_of, has_software_word, levenshtein,  # noqa: E402
-                        registrable_domain, safe_name)
+                        label, registrable_domain, safe_name)
+from nclib.uspto import wordmark_query  # noqa: E402
 from nclib.verdict import FREE_ALTERNATIVES, verdict_for  # noqa: E402
 
 
@@ -271,11 +272,30 @@ class TestVerdict(unittest.TestCase):
 
 class TestHostileInput(unittest.TestCase):
     def test_rejects_names_that_are_not_labels(self):
-        for bad in ["", "a", "Kovo; rm -rf /", "kovo.com", "Kovo Co", "-Kovo",
-                    "K" * 40, "Kovo$(id)", "../etc/passwd", "Kovo\nVeltrix"]:
+        for bad in ["", "a", "Kovo; rm -rf /", "kovo.com", "-Kovo", " Kovo", "Kovo ",
+                    "Kovo  Co", "Kovo\tCo", "K" * 40, "Kovo$(id)", "../etc/passwd",
+                    "Kovo\nVeltrix", "A B C D E F G H I J K L M N O P Q R S T U"]:
             self.assertFalse(safe_name(bad), repr(bad))
-        for good in ["Kovo", "Gestix", "Zzzqxvq", "Nexora", "A1", "X-y", "K" * 31]:
+        for good in ["Kovo", "Gestix", "Zzzqxvq", "Nexora", "A1", "X-y", "K" * 31,
+                     "AC Software", "Kovo Co"]:
             self.assertTrue(safe_name(good), repr(good))
+
+    def test_a_name_with_spaces_probes_its_joined_label(self):
+        self.assertEqual(label("AC Software"), "ACSoftware")
+        self.assertEqual(label("Kovo"), "Kovo")
+        doms = [d for d, _ in domains.domain_list("AC Software")]
+        self.assertIn("acsoftware.com", doms)
+        self.assertIn("getacsoftware.com", doms)
+        self.assertFalse([d for d in doms if " " in d], doms)
+
+    def test_a_name_with_spaces_searches_marks_as_a_phrase(self):
+        self.assertEqual(wordmark_query("Kovo"), "WD:KOVO~1")
+        self.assertEqual(wordmark_query("AC Software"), 'WD:"AC SOFTWARE"')
+
+    def test_a_name_with_spaces_offers_joined_alternatives(self):
+        v = mk(name="AC Software", domains=free_domains("ACSoftware", free=2))
+        self.assertEqual(v["free_alternatives"], 2)
+        self.assertEqual(v["verdict"], "CLEAR")
 
     def test_registrable_domain(self):
         self.assertEqual(registrable_domain("https://www.kovo.com/about"), "kovo.com")

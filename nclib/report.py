@@ -4,7 +4,7 @@ import sys
 import urllib.parse
 from pathlib import Path
 
-from .util import now_iso
+from .util import label, now_iso
 
 MANUAL = {
     "TMview": "https://www.tmdn.org/tmview/#/tmview/results?page=1&pageSize=30&criteria=C&basicSearch={n}",
@@ -32,7 +32,7 @@ def sorted_rows(rows):
 
 def com_status(r, missing="none"):
     """What sits on NAME.com: "free", the site class, or `missing`."""
-    n = r["name"].lower() + ".com"
+    n = label(r["name"]).lower() + ".com"
     if (r["domains"].get(n) or {}).get("status") == "free":
         return "free"
     return (r["sites"].get(n) or {}).get("class", missing)
@@ -58,7 +58,7 @@ def render(rows, controls, out=sys.stdout):
     for r in rows:
         if r["verdict"] == "TAKEN":
             continue
-        n = r["name"].lower()
+        n = label(r["name"]).lower()
         p("== %s: %s (score %d)" % (r["name"], r["verdict"], r["score"]))
         for x in r["reasons"]:
             p("   - %s%s" % (x["text"], (" [%s]" % x["url"]) if x.get("url") else ""))

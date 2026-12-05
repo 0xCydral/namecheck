@@ -7,7 +7,10 @@ import re
 from datetime import timedelta
 
 UA_TOOL = "namecheck/1.0.0"
-NAME_RE = re.compile(r"^[A-Za-z][A-Za-z0-9-]{1,30}$")
+# Words of letters, digits and hyphens, one space between them. Domains and handles use the
+# words joined (util.label), which must be 2 to 31 characters.
+NAME_RE = re.compile(r"^[A-Za-z][A-Za-z0-9-]*(?: [A-Za-z0-9-]+)*$")
+NAME_MAX = 40
 MAX_BODY = 512 * 1024
 CACHE_TTL = timedelta(days=7)
 KEEP_CLASSES = {"009", "035", "036", "042"}

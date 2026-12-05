@@ -129,7 +129,8 @@ namecheck --selftest
 ```
 
 - A run prints a table, then one panel per name that is not `TAKEN`. In a terminal, a short "why taken" list covers the `TAKEN` names. `--json` holds every reason.
-- `--file -` reads whitespace-separated names from standard input.
+- `--file -` reads names from standard input, one per line.
+- A name may hold spaces: `namecheck "AC Software"`. Trademarks, the App Store and web search take it as written; a multi-word name is matched as an exact phrase on the USPTO, so marks one edit away are not found. Domains and GitHub, npm, PyPI and crates handles take the words joined, so `AC Software` is probed as `acsoftware.com`.
 - Invalid names are skipped with a message on standard error. A name repeated in another case runs once.
 - Progress goes to standard error, as plain lines when standard error is not a terminal. When standard output is not a terminal, the report is plain text.
 - `--selftest` runs every live control, one line each, and exits nonzero if one fails.
@@ -183,7 +184,7 @@ The terminal UI only runs when standard output is a terminal. In a pipe or a red
 <details>
 <summary><b>It says <code>skipping 'x'</code>.</b></summary>
 
-A name must match `[A-Za-z][A-Za-z0-9-]{1,30}`. Names with spaces, underscores, dots or non-ASCII letters are skipped. If no usable name is left, the run exits with code 2.
+A name is one or more words of ASCII letters, digits and hyphens, one space apart, starting with a letter. Joined without spaces it must be 2 to 31 characters. Names with underscores, dots or non-ASCII letters are skipped. If no usable name is left, the run exits with code 2.
 
 </details>
 

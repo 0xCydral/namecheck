@@ -9,6 +9,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 from . import config
+from .util import label
 
 
 def rdap_status(res):
@@ -72,7 +73,7 @@ def whois_query(server, q, timeout=12):
 
 def domain_list(name):
     """The domains worth probing for a name, cheapest registry first."""
-    n = name.lower()
+    n = label(name).lower()
     out = [(f.format(n=n), "com") for f in config.COM_PREFIXES]
     for tld in ("app", "dev", "ai"):
         out.append((f"{n}.{tld}", tld))
@@ -97,7 +98,7 @@ def resolving_sites(name):
         except OSError:
             return False
 
-    doms = ["%s.%s" % (name.lower(), t) for t in EXTRA_SITE_TLDS]
+    doms = ["%s.%s" % (label(name).lower(), t) for t in EXTRA_SITE_TLDS]
     with ThreadPoolExecutor(max_workers=len(doms)) as pool:
         return [d for d, ok in zip(doms, pool.map(resolves, doms)) if ok]
 
