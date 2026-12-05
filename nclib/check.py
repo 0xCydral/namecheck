@@ -12,7 +12,7 @@ def check_name(name, ctx):
     # take its joined label.
     lab = label(name)
     n = lab.lower()
-    tm = ctx["tm"].screen(name)
+    tm = ctx["tm"].screen_all(name)
     dlist = domain_list(name)
     domains = {}
 

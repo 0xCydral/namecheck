@@ -44,6 +44,12 @@ class Trademarks:
                 break
         return rows, total, http
 
+    def screen_all(self, name):
+        """The name, plus its core words when generic words were dropped from it."""
+        core = core_words(name)
+        tm = self.screen(name)
+        return tm if core == name else merge_screens(tm, self.screen(core))
+
     def screen(self, name):
         """Exact and one-edit marks, alive, in classes 9/35/36/42. Pure given rows."""
         q = "%s AND LD:true AND IC:(009 OR 035 OR 036 OR 042)" % wordmark_query(name)
@@ -72,6 +78,34 @@ class Trademarks:
             (exact if dist == 0 else near).append(item)
         return {"query": q, "http": http, "total": total, "exact": exact,
                 "near": near, "unverified": False}
+
+
+# Words an examiner treats as descriptive: "Handful Software" stands or falls on HANDFUL.
+GENERIC_WORDS = {"labs", "lab", "software", "studio", "studios", "works", "apps", "app",
+                 "inc", "co", "company", "hq", "group", "tech", "technologies", "systems",
+                 "digital", "the"}
+
+
+def core_words(name):
+    """The distinctive part of a name; the name itself when nothing generic is in it."""
+    words = [w for w in name.split() if w.lower() not in GENERIC_WORDS]
+    return " ".join(words) or name
+
+
+def merge_screens(phrase, core):
+    """One screen holding the phrase's marks and its core words' marks, once each."""
+    out = {"query": "%s ; %s" % (phrase["query"], core["query"]),
+           "http": phrase["http"] if phrase["http"] != 200 else core["http"],
+           "total": (phrase.get("total") or 0) + (core.get("total") or 0),
+           "unverified": bool(phrase.get("unverified") or core.get("unverified"))}
+    seen = set()
+    for key in ("exact", "near"):
+        out[key] = []
+        for m in phrase.get(key, []) + core.get(key, []):
+            if m["serial"] not in seen:
+                seen.add(m["serial"])
+                out[key].append(m)
+    return out
 
 
 def wordmark_query(name):

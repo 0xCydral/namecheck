@@ -130,7 +130,7 @@ namecheck --selftest
 
 - A run prints a table, then one panel per name that is not `TAKEN`. In a terminal, a short "why taken" list covers the `TAKEN` names. `--json` holds every reason.
 - `--file -` reads names from standard input, one per line.
-- A name may hold spaces: `namecheck "AC Software"`. Trademarks, the App Store and web search take it as written; a multi-word name is matched as an exact phrase on the USPTO, so marks one edit away are not found. Domains and GitHub, npm, PyPI and crates handles take the words joined, so `AC Software` is probed as `acsoftware.com`.
+- A name may hold spaces: `namecheck "AC Software"`. Trademarks, the App Store and web search take it as written; a multi-word name is matched as an exact phrase on the USPTO, and its core words are screened too, after generic words such as Labs, Software and Studio are dropped: `Handful Software` is checked against marks on `HANDFUL`. Domains and GitHub, npm, PyPI and crates handles take the words joined, so `AC Software` is probed as `acsoftware.com`.
 - Invalid names are skipped with a message on standard error. A name repeated in another case runs once.
 - Progress goes to standard error, as plain lines when standard error is not a terminal. When standard output is not a terminal, the report is plain text.
 - `--selftest` runs every live control, one line each, and exits nonzero if one fails.

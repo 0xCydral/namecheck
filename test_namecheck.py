@@ -26,7 +26,7 @@ from nclib.search import exact_software_hit  # noqa: E402
 from nclib.sites import classify_page  # noqa: E402
 from nclib.util import (classes_of, has_software_word, levenshtein,  # noqa: E402
                         label, registrable_domain, safe_name)
-from nclib.uspto import wordmark_query  # noqa: E402
+from nclib.uspto import core_words, merge_screens, wordmark_query  # noqa: E402
 from nclib.verdict import FREE_ALTERNATIVES, verdict_for  # noqa: E402
 
 
@@ -291,6 +291,26 @@ class TestHostileInput(unittest.TestCase):
     def test_a_name_with_spaces_searches_marks_as_a_phrase(self):
         self.assertEqual(wordmark_query("Kovo"), "WD:KOVO~1")
         self.assertEqual(wordmark_query("AC Software"), 'WD:"AC SOFTWARE"')
+
+    def test_core_words_drop_generic_words(self):
+        self.assertEqual(core_words("Handful Software"), "Handful")
+        self.assertEqual(core_words("Pilot Light Labs"), "Pilot Light")
+        self.assertEqual(core_words("Square Deal Software"), "Square Deal")
+        self.assertEqual(core_words("Kovo"), "Kovo")
+        self.assertEqual(core_words("Software Labs"), "Software Labs")
+
+    def test_a_mark_on_the_core_word_reaches_the_phrase(self):
+        phrase = {"query": 'WD:"HANDFUL SOFTWARE"', "http": 200, "total": 0,
+                  "exact": [], "near": [], "unverified": False}
+        core = {"query": "WD:HANDFUL~1", "http": 200, "total": 2,
+                "exact": [{"serial": "1", "wordmark": "HANDFUL"}],
+                "near": [{"serial": "2", "wordmark": "HANDEFUL"}], "unverified": False}
+        m = merge_screens(phrase, core)
+        self.assertEqual([x["serial"] for x in m["exact"]], ["1"])
+        self.assertEqual([x["serial"] for x in m["near"]], ["2"])
+        self.assertIn("HANDFUL~1", m["query"])
+        self.assertEqual(merge_screens(phrase, dict(core, unverified=True))["unverified"],
+                         True)
 
     def test_a_name_with_spaces_offers_joined_alternatives(self):
         v = mk(name="AC Software", domains=free_domains("ACSoftware", free=2))
